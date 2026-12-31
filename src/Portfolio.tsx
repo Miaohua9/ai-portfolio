@@ -10,7 +10,7 @@ import {
   LuMonitor, LuSmartphone, LuOrbit, LuChevronDown,
 } from 'react-icons/lu'
 import { about, aboutSummary, expertise, profile, projectGroups, projects, researchImpact } from './content.ts'
-import { site } from '../site.mjs'
+import { portfolioUrl, site } from '../site.mjs'
 import { ResearchMap } from './ResearchMap.tsx'
 import { BankAssistGallery } from './BankAssist.tsx'
 
@@ -25,11 +25,11 @@ export function Metadata() {
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content="index,follow" />
-      <link rel="canonical" href={site.href} />
+      <link rel="canonical" href={portfolioUrl.href} />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={site.href} />
+      <meta property="og:url" content={portfolioUrl.href} />
       <meta property="og:image" content={cover} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />

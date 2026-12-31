@@ -13,6 +13,7 @@ const summary = {
   node: run.node,
   browser: run.browser,
   buildSha256: run.digest,
+  entryPaths: run.entryPaths,
   filesChecked: run.files.length,
   missingPathsReturning404: Object.values(run.missing).filter(code => code === 404).length,
   browserErrors: run.errors.length,

@@ -65,7 +65,7 @@ Attach desktop and phone first-screen and project views, mobile navigation and t
 
 ## Public release
 
-Local preparation for P01 covers workflow validation, the expected project URL, a matching build digest and the contents of the deployment package. These checks leave P01 and P02 pending until a real deployment and live review.
+Local preparation for P01 covers workflow validation, the expected project URL, a matching build digest and the contents of the deployment package. For P02, check both the original project URL and the named URL with direct loads and refreshes. Confirm that both pages point to the named URL in their metadata.
 
 | ID | Requirement | Pass condition | Evidence |
 | --- | --- | --- | --- |

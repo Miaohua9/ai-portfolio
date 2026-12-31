@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readdirSync, readFileSync } from 'node:fs'
-import { site } from '../site.mjs'
+import { portfolioUrl, site } from '../site.mjs'
 
 const evidence = 'docs/evidence'
 const recorded = JSON.parse(readFileSync(`${evidence}/results.json`, 'utf8'))
@@ -30,6 +30,7 @@ for (const name of readdirSync('dist', { recursive: true }).sort()) {
   count++
 }
 assert.equal(hash.digest('hex'), recorded.buildSha256, 'Build differs from the recorded browser run')
+assert.deepEqual(recorded.entryPaths, [site.pathname, portfolioUrl.pathname], 'Entry URLs differ from the recorded browser run')
 assert.equal(count, recorded.filesChecked)
 assert.ok(report.includes(recorded.buildSha256), 'Stale build digest in the acceptance report')
 assert.ok(report.includes(`**${count} files** totalling **${size.toLocaleString('en-US')} bytes**`),

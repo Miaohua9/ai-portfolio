@@ -4,7 +4,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
-import { site } from '../site.mjs'
+import { portfolioPath, portfolioUrl, site } from '../site.mjs'
 import { about, aboutSummary, expertise, profile, projectGroups, projects, researchImpact } from '../src/content.ts'
 import { topics, groups as topicGroups } from '../src/sphere-topics.ts'
 import { settled, inspectSphere, exerciseSphere, checkSphereGestures } from './verify-sphere.mjs'
@@ -108,16 +108,16 @@ async function verifyFiles(page, url) {
     assert.equal(code, 404)
   }
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-  assert.ok(sitemap.includes('<loc>' + site.href + '</loc>'))
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]), [portfolioUrl.href])
 }
 
 async function verifyStatic(browser, url) {
   const page = await browser.newPage({ javaScriptEnabled: false, hasTouch: true })
-  await verifyFiles(page, url)
+  await verifyFiles(page, new URL(site.pathname, url).href)
   assert.equal((await page.goto(url)).status(), 200)
   const title = await page.title()
   assert.match(title, /Dr Miaohua Zhang.*Applied AI Scientist/)
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), site.href)
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), portfolioUrl.href)
   const font = page.locator('link[rel=preload][as=font][crossorigin]')
   assert.equal(await font.count(), 1)
   assert.deepEqual(results.files.filter(file => file.endsWith('.woff2')), [
@@ -125,7 +125,7 @@ async function verifyStatic(browser, url) {
   ])
   const meta = async key => page.locator('meta[name="' + key + '"], meta[property="' + key + '"]').getAttribute('content')
   assert.equal(await meta('og:title'), title)
-  assert.equal(await meta('og:url'), site.href)
+  assert.equal(await meta('og:url'), portfolioUrl.href)
   assert.equal(await meta('og:description'), await meta('description'))
   assert.match(await meta('description'), /Dr Miaohua Zhang/)
   assert.equal(await meta('robots'), 'index,follow')
@@ -282,7 +282,7 @@ async function verifyStatic(browser, url) {
   assert.equal(anchors.filter(href => href === profile.scholar).length, 2)
   results.externalDestinations = external
   results.staticHtml = {
-    title, description: await meta('description'), canonical: site.href, shareImage,
+    title, description: await meta('description'), canonical: portfolioUrl.href, shareImage,
     robots: await meta('robots'), jsEnabled: false, sections, navigation, headings,
   }
   assert.equal(projects.length, 10, 'Four AI applications, five ML projects and one portfolio')
@@ -1161,7 +1161,7 @@ function trackRequests(page, width, url) {
   const pending = new Set()
   page.on('request', request => {
     pending.add(request)
-    if (!request.url().startsWith(url)) results.errors.push({ width, unexpectedRequest: request.url() })
+    if (!request.url().startsWith(new URL(site.pathname, url).href)) results.errors.push({ width, unexpectedRequest: request.url() })
   })
   page.on('requestfinished', request => pending.delete(request))
   page.on('response', res => {
@@ -1348,7 +1348,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   results.browser = 'Chrome ' + browser.version()
   console.log(results.browser)
-  const url = server.resolvedUrls.local[0]
+  const url = await verifyEntryPoints(browser, server.resolvedUrls.local[0])
   await verifyStatic(browser, url)
   assert.deepEqual(await readFile('dist/license.txt'), await readFile('LICENSE'))
   results.bankAssist = await checkBankInteraction(browser, url, trackRequests, axePath)
@@ -1373,4 +1373,28 @@ try {
   await writeFile(output + '/checks.json', JSON.stringify(results, null, 2) + '\n')
   await browser?.close()
   await server.close()
+}
+
+async function verifyEntryPoints(browser, base) {
+  const named = new URL(portfolioPath, base)
+  assert.equal(named.pathname, portfolioUrl.pathname)
+  assert.equal(named.pathname, '/ai-portfolio/miaohua-zhang/')
+  const html = await readFile('dist/index.html')
+  assert.deepEqual(await readFile('dist/' + portfolioPath + 'index.html'), html)
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  for (const address of [base, named.href]) {
+    const target = address + '#personal-portfolio'
+    for (const step of ['open', 'reload']) {
+      const response = step === 'open' ? await page.goto(target) : await page.reload()
+      assert.equal(response.status(), 200)
+      assert.equal(page.url(), target)
+      assert.ok((await response.body()).equals(html))
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), portfolioUrl.href)
+      assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), portfolioUrl.href)
+      assert.equal(await page.locator('#personal-portfolio').count(), 1)
+    }
+  }
+  await page.close()
+  results.entryPaths = [new URL(base).pathname, named.pathname]
+  return named.href
 }

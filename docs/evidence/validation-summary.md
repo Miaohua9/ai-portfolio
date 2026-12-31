@@ -1,14 +1,15 @@
 # Portfolio validation evidence
 
 **31 December 2026 · Local Chrome run**  
-All 10 [local acceptance checks](../../specs/acceptance-report.md#local-decision) passed. The [traceability matrix](../../specs/traceability-matrix.md) links each requirement to its implementation and tests. Owner approval and deployment remain pending.
+All 10 [local acceptance checks](../../specs/acceptance-report.md#local-decision) passed. The [traceability matrix](../../specs/traceability-matrix.md) links each requirement to its implementation and tests. The [release report](../../specs/acceptance-report.md#public-release) records deployment and signed-out browser checks.
 
 | What was checked | Recorded result |
 | --- | --- |
 | Navigation | 20 destinations opened and reloaded at each of four viewport sizes with no browser errors. |
 | Layout | 31 distinct widths from 320 to 1920 CSS pixels, plus four short viewports. |
 | Static content | Ten projects and 19 research topic definitions remained readable with JavaScript disabled. |
-| Asset delivery | All 27 files matched the build byte for byte. Three deliberately missing paths returned 404. |
+| Asset delivery | All 28 files matched the build byte for byte. Three deliberately missing paths returned 404. |
+| Public URLs | The [named URL](https://miaohua9.github.io/ai-portfolio/miaohua-zhang/) and the [original URL](https://miaohua9.github.io/ai-portfolio/) serve identical HTML. Both identify the named URL as canonical. |
 
 [Recorded measurements in JSON](results.json) · [Build digest and environment](../../specs/acceptance-report.md#candidate-and-reproduction)
 

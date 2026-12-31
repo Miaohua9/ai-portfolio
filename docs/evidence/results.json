@@ -1,9 +1,13 @@
 {
-  "completedUtc": "2026-12-31T06:19:44.408Z",
+  "completedUtc": "2026-12-31T06:40:00.117Z",
   "node": "v26.13.1",
   "browser": "Chrome 159.0.8154.113",
-  "buildSha256": "e68f209076e705299156fe6737d4baecd6932bc980f174f3156354f6e1fcd546",
-  "filesChecked": 27,
+  "buildSha256": "a6e7014ecb46bd9fa133941a090883db2903fefcc1382a5e87e722c0798e0f1d",
+  "entryPaths": [
+    "/ai-portfolio/",
+    "/ai-portfolio/miaohua-zhang/"
+  ],
+  "filesChecked": 28,
   "missingPathsReturning404": 3,
   "browserErrors": 0,
   "layoutWidths": [

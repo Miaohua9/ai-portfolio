@@ -1,5 +1,7 @@
 # AI Scientist and Engineer Portfolio Page
 
+[View the live portfolio](https://miaohua9.github.io/ai-portfolio/miaohua-zhang/) · [Release checks](specs/acceptance-report.md#public-release)
+
 I designed and built this interactive portfolio to provide an engaging way to explore my professional experience, technical expertise and project work. Visitors can explore the technologies behind each project, see how my skills translate into practical applications, and discover my research through interactive visualisations.
 
 I adopted a Spec-Driven Development approach, starting with clearly defined requirements and a development roadmap, breaking features down into actionable tasks, and mapping each requirement to its implementation and acceptance criteria. This helped maintain consistency and control the quality of AI-generated code throughout development.
@@ -44,7 +46,7 @@ Open the local URL that Vite prints in your terminal.
 
 - Replace the profile, footer credit, skills, projects and links in [src/content.ts](src/content.ts) with your own information.
 - Add your images to `public/images/` and update the filenames and alternative text in the project data.
-- Set your public URL in [site.mjs](site.mjs), then run `npm run build` and `npm run preview` to preview the production build.
+- Set your Pages base URL and name in [site.mjs](site.mjs), then run `npm run build` and `npm run preview` to preview the production build.
 
 Run `npm run verify` with Google Chrome Stable installed to check navigation, layout and accessibility. Some [tests](scripts/verify.mjs) expect specific project titles and links. Update those expectations when you change the content.
 
