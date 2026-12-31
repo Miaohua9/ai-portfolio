@@ -1,0 +1,17 @@
+# Development roadmap
+
+The [requirements](requirements.md) describe V1. The [acceptance criteria](acceptance-criteria.md) define the checks for local review, owner acceptance and public release. The [Codex Goal](../GOAL.md) covers stages 00–05 when launched.
+
+| Stage | Work and exit evidence | Status |
+| --- | --- | --- |
+| 00 Content audit | Follow the [audit plan](2026-12-13-content-audit.md). Record reference observations, source status, evidence gaps and a proposed project selection. | Complete, 13 December 2026 |
+| 01 Visual direction | Inspect desktop and phone prototypes of the hero, navigation and one project row against the [design guidelines](design-guidelines.md). Record the scope, visual decisions and fixes before expanding the build. | Desktop and phone reviewed, 13 December 2026 |
+| 02 Static foundation | Validate the [technical plan](tech-stack.md) with a reproducible build, structured content, prerendered sample and working project prefix. | Sample built and served under the project prefix |
+| 03 Homepage | Implement the full section order, responsive project rows, accessible controls and anchor navigation. | Complete at all four review sizes |
+| 04 Content integration | Connect verified projects, research figures and profile links. Follow expertise with projects, research and contact in that order. Review every displayed claim and visual. | Ten projects including the [portfolio](ai-assisted-development.md) and the existing profile links. Experience, Selected Publications and the CV label removed at owner review on 18 December 2026 |
+| 05 Local verification | Pass L01–L10 on one candidate. Deliver the local preview, screenshots, reproducible checks and acceptance report for owner review. | [Ready for owner review](acceptance-report.md), 31 December 2026. The full run covers tab alignment in all three groups, ten cards, the figure viewer and both project galleries. |
+| Owner review | Record H01–H02. Apply requested changes and rerun affected checks plus final verification. | The [revised candidate](acceptance-report.md) includes [two expertise sections](expertise-layout.md), [Research and Innovations](research-impact.md) and [MediTalk technical highlights](meditalk-highlights.md). Featured Projects precedes Research and Innovations for industry readers. All [ten projects](project-tabs.md) have full-width technical summaries. BankAssist AI links to its project page. Reef Intelligence sits between robotics navigation and atmospheric correction. Digital Health and Efficient Model for Navigation complete the Machine Learning group. Multi-Agent Smart Travel Planner follows Smart Menu in the default tab. The travel planner, the last two Machine Learning cards and the portfolio omit detail links. Five other project destinations remain unchanged. Smart Menu shows the RAG workflow and a recorded recipe example. Google Scholar provides the publication list. H01–H02 remain pending. |
+| 06 Public release | After authorisation, deploy the reviewed candidate to the independent Pages site. Verify P01–P02 on the live URL. | [Workflow prepared locally](acceptance-report.md#deployment-preparation). Public deployment and live checks pending. |
+| 07 Career links | With the owner's explicit approval, update the selected CV and LinkedIn links and verify their targets. | Pending |
+
+Update status from observed evidence. If later changes invalidate a result, reopen the affected checks. Keep the academic site and its deployment settings outside the change set.

@@ -1,0 +1,193 @@
+{
+  "completedUtc": "2026-12-31T06:19:44.408Z",
+  "node": "v26.13.1",
+  "browser": "Chrome 159.0.8154.113",
+  "buildSha256": "e68f209076e705299156fe6737d4baecd6932bc980f174f3156354f6e1fcd546",
+  "filesChecked": 27,
+  "missingPathsReturning404": 3,
+  "browserErrors": 0,
+  "layoutWidths": [
+    320,
+    355,
+    356,
+    360,
+    375,
+    390,
+    414,
+    426,
+    440,
+    441,
+    500,
+    501,
+    525,
+    550,
+    551,
+    600,
+    700,
+    701,
+    768,
+    820,
+    960,
+    961,
+    1024,
+    1025,
+    1100,
+    1101,
+    1150,
+    1151,
+    1280,
+    1440,
+    1920
+  ],
+  "shortViewports": [
+    [
+      360,
+      640
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      720
+    ]
+  ],
+  "externalDestinations": 9,
+  "skillLinks": 5,
+  "researchMetrics": {
+    "Citations": "501",
+    "Peer-reviewed papers": "30+",
+    "h-index": "12"
+  },
+  "topicDefinitionsWithoutScripts": 19,
+  "axe": {
+    "version": "4.14.1",
+    "pageScans": 63,
+    "violations": 0,
+    "scansRequiringContrastReview": 39,
+    "separateBankAssistSeriousOrCritical": 0
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 800,
+      "projectsPerTab": [
+        4,
+        5,
+        1
+      ],
+      "portfolioViews": [
+        "Desktop",
+        "Mobile",
+        "Research",
+        "Workflow"
+      ],
+      "keyboardSwitching": true,
+      "historyNavigation": true,
+      "headerHeight": 66,
+      "marineOpenTop": 220.890625,
+      "marineReloadTop": 220.890625,
+      "researchReloadTop": 97.1875,
+      "destinationsOpenedAndReloaded": 20,
+      "bankAssistScreens": 6,
+      "bankAssistGroups": 6,
+      "bankAssistPoints": 30,
+      "bankAssistIcons": 6,
+      "topicsInspected": 19,
+      "minimumMeasuredContrast": 5.428927160431094,
+      "pageScans": 16
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "projectsPerTab": [
+        4,
+        5,
+        1
+      ],
+      "portfolioViews": [
+        "Desktop",
+        "Mobile",
+        "Research",
+        "Workflow"
+      ],
+      "keyboardSwitching": true,
+      "historyNavigation": true,
+      "headerHeight": 66,
+      "marineOpenTop": 220.734375,
+      "marineReloadTop": 220.734375,
+      "researchReloadTop": 97.1875,
+      "destinationsOpenedAndReloaded": 20,
+      "bankAssistScreens": 6,
+      "bankAssistGroups": 6,
+      "bankAssistPoints": 30,
+      "bankAssistIcons": 6,
+      "topicsInspected": 19,
+      "minimumMeasuredContrast": 5.428927160431094,
+      "pageScans": 16
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "projectsPerTab": [
+        4,
+        5,
+        1
+      ],
+      "portfolioViews": [
+        "Desktop",
+        "Mobile",
+        "Research",
+        "Workflow"
+      ],
+      "keyboardSwitching": true,
+      "historyNavigation": true,
+      "headerHeight": 66,
+      "marineOpenTop": 221.328125,
+      "marineReloadTop": 221.328125,
+      "researchReloadTop": 125.9375,
+      "destinationsOpenedAndReloaded": 20,
+      "bankAssistScreens": 6,
+      "bankAssistGroups": 6,
+      "bankAssistPoints": 30,
+      "bankAssistIcons": 6,
+      "topicsInspected": 19,
+      "minimumMeasuredContrast": 5.428927160431094,
+      "pageScans": 16
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "projectsPerTab": [
+        4,
+        5,
+        1
+      ],
+      "portfolioViews": [
+        "Desktop",
+        "Mobile",
+        "Research",
+        "Workflow"
+      ],
+      "keyboardSwitching": true,
+      "historyNavigation": true,
+      "headerHeight": 78,
+      "marineOpenTop": 244.765625,
+      "marineReloadTop": 244.765625,
+      "researchReloadTop": 114.265625,
+      "destinationsOpenedAndReloaded": 20,
+      "bankAssistScreens": 6,
+      "bankAssistGroups": 6,
+      "bankAssistPoints": 30,
+      "bankAssistIcons": 6,
+      "topicsInspected": 19,
+      "minimumMeasuredContrast": 5.428927160431094,
+      "pageScans": 15
+    }
+  ]
+}

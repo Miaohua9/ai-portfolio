@@ -1,0 +1,6 @@
+node_modules/
+dist/
+review/
+/personal_page/Image/
+.DS_Store
+.env*
