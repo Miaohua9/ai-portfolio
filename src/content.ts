@@ -695,6 +695,7 @@ export const projects = [
     finding: 'BankAssist AI helps users understand their spending patterns, identify recurring payments and review potentially duplicate charges, with financial figures calculated directly from the underlying transaction records.',
     technology: bankAssistTechnology,
     link: 'https://miaohua9.github.io/BankAssist-AI/',
+    sourceLink: 'https://github.com/Miaohua9/BankAssist-AI-Assistant',
     linkLabel: 'View project',
     caption: 'Synthetic data',
     coverage: '24 months',

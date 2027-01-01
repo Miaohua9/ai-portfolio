@@ -1,8 +1,8 @@
 {
-  "completedUtc": "2026-12-31T06:40:00.117Z",
+  "completedUtc": "2027-01-01T09:34:44.077Z",
   "node": "v26.13.1",
   "browser": "Chrome 159.0.8154.113",
-  "buildSha256": "a6e7014ecb46bd9fa133941a090883db2903fefcc1382a5e87e722c0798e0f1d",
+  "buildSha256": "0a18f0c46107ba3c396c40cbf640b505a76d68129b1f1cdcac794fc9d9f4bb8c",
   "entryPaths": [
     "/ai-portfolio/",
     "/ai-portfolio/miaohua-zhang/"
@@ -61,7 +61,7 @@
       720
     ]
   ],
-  "externalDestinations": 9,
+  "externalDestinations": 10,
   "skillLinks": 5,
   "researchMetrics": {
     "Citations": "501",

@@ -1,6 +1,7 @@
 # Portfolio validation evidence
 
-**31 December 2026 · Local Chrome run**  
+**1 January 2027 · Local Chrome run**
+
 All 10 [local acceptance checks](../../specs/acceptance-report.md#local-decision) passed. The [traceability matrix](../../specs/traceability-matrix.md) links each requirement to its implementation and tests. The [release report](../../specs/acceptance-report.md#public-release) records deployment and signed-out browser checks.
 
 | What was checked | Recorded result |
@@ -48,7 +49,7 @@ Distances are in CSS pixels from the top of the viewport, rounded to two decimal
 
 ## BankAssist AI
 
-**R3** · A visitor comparing the two interfaces should stay on the same banking example. The [gallery](../../src/bankassist-gallery.ts#L42-L66) keeps the selected example when the device changes. The [browser check](../../scripts/verify-bankassist.mjs#L52-L105) verifies the active image, caption, selected controls, dimensions and focus return.
+**R3** · The project card offers View project and View source code. The second link opens the public BankAssist AI repository in a new tab. A visitor comparing the two interfaces should stay on the same banking example. The [gallery](../../src/bankassist-gallery.ts#L42-L66) keeps the selected example when the device changes. The [browser check](../../scripts/verify-bankassist.mjs#L57-L110) verifies the active image, caption, selected controls, dimensions and focus return.
 
 | Mobile selected | Desktop selected |
 | --- | --- |

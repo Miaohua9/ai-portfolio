@@ -314,6 +314,12 @@ function TechnicalHighlights({ technology }: { technology: Project['technology']
 function ProjectRow({ project }: { project: Project }) {
   const { subtitle, implementation, finding } = project
   const isML = project.group === 'machine-learning'
+  const detailLink = project.link && project.linkLabel && (
+    <a className="text-link" href={project.link} aria-label={`${project.linkLabel} — ${project.title}`}
+       target={project.slides ? '_blank' : undefined} rel={project.slides ? 'noopener noreferrer' : undefined}>
+      {project.linkLabel} <LuArrowUpRight aria-hidden="true" />
+    </a>
+  )
   const heading = (
     <div className="project-heading">
       <p className="eyebrow">{project.category}{project.status && <> <span>·</span> {project.status}</>}</p>
@@ -335,12 +341,15 @@ function ProjectRow({ project }: { project: Project }) {
           <p>{project.summary}</p>
           {implementation && <p>{implementation}</p>}
           {finding && <p>{finding}</p>}
-          {project.link && project.linkLabel && (
-            <a className="text-link" href={project.link} aria-label={`${project.linkLabel} — ${project.title}`}
-               target={project.slides ? '_blank' : undefined} rel={project.slides ? 'noopener noreferrer' : undefined}>
-              {project.linkLabel} <LuArrowUpRight aria-hidden="true" />
-            </a>
-          )}
+          {project.sourceLink ? (
+            <div className="project-links">
+              {detailLink}
+              <a className="text-link" href={project.sourceLink} aria-label={`View source code — ${project.title}`}
+                 target="_blank" rel="noopener noreferrer">
+                View source code <LuArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          ) : detailLink}
         </div>
       </div>
       <TechnicalHighlights technology={project.technology} />

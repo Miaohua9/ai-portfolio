@@ -278,7 +278,9 @@ async function verifyStatic(browser, url) {
   const external = [...new Set(anchors.filter(href => href.startsWith('https://')))]
   const projectLinks = projects.map(project => project.link).filter(link => link?.startsWith('https://'))
   assert.equal(projectLinks.length, 6)
-  assert.deepEqual(new Set(external), new Set([profile.linkedin, profile.scholar, profile.github, ...projectLinks]))
+  const sourceLinks = projects.filter(project => project.sourceLink).map(project => project.sourceLink)
+  assert.deepEqual(sourceLinks, ['https://github.com/Miaohua9/BankAssist-AI-Assistant'])
+  assert.deepEqual(new Set(external), new Set([profile.linkedin, profile.scholar, profile.github, ...projectLinks, ...sourceLinks]))
   assert.equal(anchors.filter(href => href === profile.scholar).length, 2)
   results.externalDestinations = external
   results.staticHtml = {
@@ -286,7 +288,7 @@ async function verifyStatic(browser, url) {
     robots: await meta('robots'), jsEnabled: false, sections, navigation, headings,
   }
   assert.equal(projects.length, 10, 'Four AI applications, five ML projects and one portfolio')
-  assert.equal(await page.locator('.project-copy a.text-link').count(), 6)
+  assert.equal(await page.locator('.project-copy a.text-link').count(), projectLinks.length + sourceLinks.length)
   assert.equal(await page.locator('article.project').count(), projects.length)
   assert.deepEqual(projectGroups.map(group => group.id), Object.keys(expectedProjects))
   assert.deepEqual(projectGroups.map(group => group.label), ['Generative AI & Agentic AI', 'Machine Learning', 'AI-Assisted Development'])
@@ -353,7 +355,8 @@ async function verifyStatic(browser, url) {
       assert.doesNotMatch(await row.textContent(), /View project|Coming soon/i)
       assert.equal(await row.locator('a.diagram').count(), 1)
     } else {
-      assert.equal(await row.locator('a.text-link').getAttribute('href'), project.link)
+      const links = await row.locator('a.text-link').evaluateAll(items => items.map(a => a.getAttribute('href')))
+      assert.deepEqual(links, project.sourceLink ? [project.link, project.sourceLink] : [project.link])
     }
     if (project.id === 'smart-menu') {
       assert.equal(heading, 'Smart Menu')

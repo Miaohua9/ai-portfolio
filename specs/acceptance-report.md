@@ -1,6 +1,10 @@
 # V1 acceptance report
 
-**Published on GitHub Pages · 31 December 2026**
+**First published on GitHub Pages · 31 December 2026**
+
+**BankAssist AI update · 1 January 2027**
+
+The BankAssist AI card now offers separate links to the [case study](https://miaohua9.github.io/BankAssist-AI/) and the [source code](https://github.com/Miaohua9/BankAssist-AI-Assistant). The measurements below cover the updated build. The public release history records the original deployment.
 
 All ten local checks passed on the same build. The [live portfolio](https://miaohua9.github.io/ai-portfolio/miaohua-zhang/) serves the reviewed files. The [owner and release decisions](#owner-and-release-decisions) distinguish publication from the remaining review tasks.
 
@@ -8,18 +12,18 @@ All ten local checks passed on the same build. The [live portfolio](https://miao
 
 ## Candidate and reproduction
 
-The production build contains **28 files** totalling **7,866,552 bytes**. The [verification script](../scripts/verify.mjs#L88-L103) computes SHA-256 over the sorted file paths, including the `dist/` prefix. For each path it reads the path, a zero byte, the file contents and a second zero byte. A second build reproduced this digest.
+The production build contains **28 files** totalling **7,867,585 bytes**. The [verification script](../scripts/verify.mjs#L88-L103) computes SHA-256 over the sorted file paths, including the `dist/` prefix. For each path it reads the path, a zero byte, the file contents and a second zero byte. A second build reproduced this digest.
 
 ```text
-a6e7014ecb46bd9fa133941a090883db2903fefcc1382a5e87e722c0798e0f1d
+0a18f0c46107ba3c396c40cbf640b505a76d68129b1f1cdcac794fc9d9f4bb8c
 ```
 
 The recorded run used macOS, Node.js 26.13.1, npm 11.20.0, TypeScript 5.9.3, Vite 8.4.2, React 19.3.1, Tailwind CSS 4.3.5, Playwright Core 1.66.0, Chrome 159.0.8154.113 and axe-core 4.14.1.
 
 | Command in the project root | Recorded outcome |
 | --- | --- |
-| `npm ci --offline --no-audit --no-fund` | Exit 0 on 31 December in a clean copy with a populated cache. The lockfile stayed unchanged. Omit `--offline` for a fresh installation. |
-| `npm run verify` | Exit 0 on 31 December. The command type-checked and built the site, verified both static entry points and ran the full browser checks under `/ai-portfolio/miaohua-zhang/`. |
+| `npm ci --offline --no-audit --no-fund` | Exit 0 on 1 January in a clean copy with a populated cache. The lockfile stayed unchanged. Omit `--offline` for a fresh installation. |
+| `npm run verify` | Exit 0 on 1 January. The command type-checked and built the site, verified both static entry points and ran the full browser checks under `/ai-portfolio/miaohua-zhang/`. |
 | `npm run build` | Exit 0. The repeat build matched the digest above. |
 | `npm run preview` | Served the built site at `http://127.0.0.1:4173/ai-portfolio/`. Stop with Ctrl+C and run the same command to restart. |
 
@@ -52,11 +56,11 @@ The results below combine browser measurements, visual inspection and dated sour
 
 ### L04
 
-**Pass · Project evidence.** Four AI applications, five ML projects and the independent portfolio appeared in their assigned groups. Six had detail links. Smart Travel, Digital Health and Efficient Model for Navigation retained figure controls without placeholder actions. The viewer opened eight individual figures, four [portfolio views](../docs/evidence/validation-summary.md#ai-assisted-development) and six [BankAssist AI screenshots](../docs/evidence/validation-summary.md#bankassist-ai). The [content audit](2026-12-13-content-audit.md) records contributions, project status and figure sources.
+**Pass · Project evidence.** Four AI applications, five ML projects and the independent portfolio appeared in their assigned groups. Six had detail links. BankAssist AI also had a separate View source code link. Smart Travel, Digital Health and Efficient Model for Navigation retained figure controls without placeholder actions. The viewer opened eight individual figures, four [portfolio views](../docs/evidence/validation-summary.md#ai-assisted-development) and six [BankAssist AI screenshots](../docs/evidence/validation-summary.md#bankassist-ai). The [content audit](2026-12-13-content-audit.md) records contributions, project status and figure sources.
 
 ### L05
 
-**Pass · Order, destinations and attribution.** All three groups led from expertise to projects, research and contact. The [destination check](../scripts/verify.mjs#L269-L283) counted six project URLs and three profiles. The [13 December review](2026-12-13-content-audit.md#identity-and-dates) covered the original links and profiles. Later reviews covered [Reef Intelligence](2026-12-13-content-audit.md#reef-intelligence-19-december-2026) and [BankAssist AI](2026-12-13-content-audit.md#bankassist-ai-31-december-2026). Signed-out visitors may encounter LinkedIn sign-in or Scholar verification prompts. Dr Zhang supplied the [501 citations](2026-12-13-content-audit.md#portfolio-and-citation-update-31-december-2026) displayed on 31 December. The h-index remains 12 from the 17 December profile reading. The biography supplies the peer-reviewed count.
+**Pass · Order, destinations and attribution.** All three groups led from expertise to projects, research and contact. The [destination check](../scripts/verify.mjs#L269-L285) counted six project URLs, one additional source repository and three profiles. The [13 December review](2026-12-13-content-audit.md#identity-and-dates) covered the original links and profiles. Later reviews covered [Reef Intelligence](2026-12-13-content-audit.md#reef-intelligence-19-december-2026) and [BankAssist AI](2026-12-13-content-audit.md#bankassist-ai-31-december-2026). Signed-out visitors may encounter LinkedIn sign-in or Scholar verification prompts. Dr Zhang supplied the [501 citations](2026-12-13-content-audit.md#portfolio-and-citation-update-31-december-2026) displayed on 31 December. The h-index remains 12 from the 17 December profile reading. The biography supplies the peer-reviewed count.
 
 ### L06
 
@@ -107,7 +111,7 @@ The first deployment used the [project root](https://miaohua9.github.io/ai-portf
 
 **Pass · Live site.** On 31 December 2026, fresh signed-out Chrome sessions at 1440 × 900 and 390 × 844 opened and reloaded the homepage and all 20 direct destinations. The [desktop](../docs/evidence/screenshots/hero-1440.png) and [mobile](../docs/evidence/screenshots/hero-390.png) homepage captures matched the live screenshots byte for byte. Navigation, biography expansion, all three project tabs, all four portfolio views, image enlargement and canonical and social URLs passed. The site recorded no browser errors.
 
-All six project links, GitHub and Google Scholar returned HTTP 200. LinkedIn returned HTTP 999 to the automated browser. The profile URL matched the configured destination, but the public profile could not be verified in this session.
+At the initial release, all six project links, GitHub and Google Scholar returned HTTP 200. LinkedIn returned HTTP 999 to the automated browser. The profile URL matched the configured destination, but the public profile could not be verified in this session.
 
 The [academic homepage](https://miaohua9.github.io/) and [projects index](https://miaohua9.github.io/projects/) returned HTTP 200 and identical HTML before and after publication. The academic repository stayed at `6c9e03a` with the same successful Pages build, HTTPS settings and publishing source (`master`, root directory).
 
